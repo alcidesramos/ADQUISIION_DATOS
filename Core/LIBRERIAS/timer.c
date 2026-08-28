@@ -13,6 +13,7 @@ char texto1[100];
 
 
 uint32_t tmicros;
+uint16_t VAR;
 float tmilis;
 float voltaje;
 
@@ -37,7 +38,7 @@ void TIMER_PROCEDIMIENTOS()
 {
 	//COLOQUE LOS PROCEDIMIENTOS  USAR ACORDE  SENSORES
 	     //lea las frecuencia
- if (FREC1.frec_leida==0f) frecuencia=0f;
+ if (FREC1.frec_leida==0) frecuencia=0;
 	else
 	frecuencia=FREC1.frec_muestreo/FREC1.frec_leida;
 //coloca la leida en cero para otra lectura
@@ -47,19 +48,21 @@ void TIMER_PROCEDIMIENTOS()
   {
   
     adc1_flag=0;
-    float voltaje=adc1_codigo[0]*3.3f/4095.0f;
+    //float voltaje=adc1_codigo[0]*3.3f/4095.0f;
 
     /*sprintf(texto1, "ADC Values: %u, %.1f\r\n\r\n", adc1_codigo[0],frecuencia);
 	//manda serial si desea		
 		uartx_write_text(&huart1, texto1);
 */
      //osciloscopio serial
-	sprintf(texto1,"%.1f,%.1f\r",voltaje,frecuencia);
+	sprintf(texto1,"%u,%.1f\r",VAR,frecuencia);
 	uartx_write_text(&huart1, texto1);
 
 		 	  	  //para teleplot
-		 	  //	sprintf(texto,">IN:%.1f\n",RPM);
-		 	  	//uartx_write_text(&huart1, texto);
+		 	 /* sprintf(texto1,">IN:%u\n",VAR);
+		 	  	uartx_write_text(&huart1, texto1);
+				 sprintf(texto1,">OUT:%.1f\n",frecuencia);
+		 	  	uartx_write_text(&huart1, texto1);*/
 	ADC_Read_DMA(&hadc1, adc1_canales, adc1_codigo);
 
   }

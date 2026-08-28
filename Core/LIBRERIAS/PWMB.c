@@ -7,7 +7,7 @@
 
 #include "PWMB.h"
 
-float escala=100;//  define la escala a trabajar el pwm
+float escala=4200;//  define la escala a trabajar el pwm
 //float escala=10000;//  define la escala a trabajar el pwm
 
 //incluir los timer usados

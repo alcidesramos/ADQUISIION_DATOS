@@ -155,15 +155,42 @@ Motor_Stop();
 Frec_init(&FREC1);//incia frecuencia
 PWM_init(&PWM1);//inicia pwm
 Motor_Derecha(); 
-//TIMER_INIT();
+TIMER_INIT();
 
 uartx_write_text(&huart1, "INICIANDO\r\n");
-TIMER_MIDE();
-sprintf(texto, "TIEMPO= %lu\r\n", tmicros);
-uartx_write_text(&huart1, texto);
+//TIMER_MIDE();
+//sprintf(texto, "TIEMPO= %lu\r\n", tmicros);
+//uartx_write_text(&huart1, texto);
+//HAL_Delay(3000);
+VAR=0;
+Motor_Velocidad(VAR);
+HAL_Delay(1000);
+VAR=4000;
+Motor_Velocidad(VAR);
+HAL_Delay(3000);
+VAR=3000;
+Motor_Velocidad(VAR);
+HAL_Delay(3000);
+VAR=3500;
+Motor_Velocidad(VAR);
+HAL_Delay(3000);
+VAR=3000;
+Motor_Velocidad(VAR);
+HAL_Delay(3000);
+VAR=4000;
+Motor_Velocidad(VAR);
+HAL_Delay(3000);
+VAR=3000;
+Motor_Velocidad(VAR);
+HAL_Delay(3000);
+VAR=3500;
+Motor_Velocidad(VAR);
+HAL_Delay(3000);
+VAR=0;
+Motor_Velocidad(VAR);
 HAL_Delay(3000);
 
-   /* USER CODE END 2 */
+  /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
@@ -435,7 +462,7 @@ static void MX_TIM3_Init(void)
   htim3.Instance = TIM3;
   htim3.Init.Prescaler = 84-1;
   htim3.Init.CounterMode = TIM_COUNTERMODE_UP;
-  htim3.Init.Period = 20000;
+  htim3.Init.Period = 10000;
   htim3.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
   htim3.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
   if (HAL_TIM_Base_Init(&htim3) != HAL_OK)

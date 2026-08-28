@@ -37,7 +37,7 @@ extern TIM_HandleTypeDef htim_INT;
 
 extern  uint32_t tmicros;
 extern float tmilis;
-
+extern  uint16_t VAR;
 
 void TIMER_INIT();
 void TIMER_MIDE();
