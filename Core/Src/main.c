@@ -27,6 +27,7 @@
 #include "Frecuencia.h"
 #include "PWMB.h"
 #include "pinout.h"
+#include "timer.h"
 
 #include "stdio.h"
 #include "stdlib.h"
@@ -64,7 +65,7 @@ DMA_HandleTypeDef hdma_usart1_rx;
 
 /* USER CODE BEGIN PV */
 char texto[100];
- float frecuencia,rpm;
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -154,35 +155,42 @@ Motor_Stop();
 Frec_init(&FREC1);//incia frecuencia
 PWM_init(&PWM1);//inicia pwm
 Motor_Derecha(); 
+//TIMER_INIT();
 
 uartx_write_text(&huart1, "INICIANDO\r\n");
-  /* USER CODE END 2 */
+TIMER_MIDE();
+sprintf(texto, "TIEMPO= %lu\r\n", tmicros);
+uartx_write_text(&huart1, texto);
+HAL_Delay(3000);
+
+   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
 
-    //lea las frecuencia
- if (FREC1.frec_leida==0) frecuencia=0;
-	else
-	frecuencia=FREC1.frec_muestreo/FREC1.frec_leida;
-//coloca la leida en cero para otra lectura
-	FREC1.frec_leida=0;
 
-  if(adc1_flag==1)
-  {
+//     //lea las frecuencia
+//  if (FREC1.frec_leida==0) frecuencia=0;
+// 	else
+// 	frecuencia=FREC1.frec_muestreo/FREC1.frec_leida;
+// //coloca la leida en cero para otra lectura
+// 	FREC1.frec_leida=0;
+
+//   if(adc1_flag==1)
+//   {
   
-    adc1_flag=0;
-    //procesa si desea los datos del adc1
-    sprintf(texto, "ADC Values: %u, %.1f\r\n\r\n", adc1_codigo[0],frecuencia);
-    //manda serial si desea
-    uartx_write_text(&huart1, texto);  
-      ADC_Read_DMA(&hadc1, adc1_canales, adc1_codigo);
+//     adc1_flag=0;
+//     //procesa si desea los datos del adc1
+//     sprintf(texto, "ADC Values: %u, %.1f\r\n\r\n", adc1_codigo[0],frecuencia);
+//     //manda serial si desea
+//     uartx_write_text(&huart1, texto);  
+//       ADC_Read_DMA(&hadc1, adc1_canales, adc1_codigo);
 
-  }
+//   }
 
-    HAL_GPIO_TogglePin(VERDE_GPIO_Port, VERDE_Pin);
+    HAL_GPIO_TogglePin(led_GPIO_Port, led_Pin);
       HAL_Delay(100);
     /* USER CODE END WHILE */
 
